@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmaceutical Store Sales Forecasting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Web Based Pharmaceutical Store Sales Forecasting System</h1>
+
+    <p class="subtitle">
+        Mini project using basic Python (Flask) with sample data and simple moving average prediction.
+    </p>
+
+    <section class="card">
+        <h2>Project Overview</h2>
+        <p>
+            This system demonstrates how a pharmaceutical store can forecast future sales of a medicine
+            using past sales data. The backend is written in Python using the Flask framework.
+        </p>
+        <p>
+            For simplicity, the data is pre-loaded inside the Python code for one medicine:
+            <strong>{{ medicine_name }}</strong>.
+        </p>
+        <ul>
+            <li>Language: <strong>Python</strong></li>
+            <li>Framework: <strong>Flask</strong></li>
+            <li>Forecasting method: <strong>Simple Moving Average</strong></li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Past Sales Data (Sample)</h2>
+        <p>
+            These are the last few days of sales used for forecasting.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Medicine</th>
+                    <th>Quantity Sold</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in sales_data %}
+                <tr>
+                    <td>{{ row.date.strftime("%Y-%m-%d") }}</td>
+                    <td>{{ row.medicine_name }}</td>
+                    <td>{{ row.quantity }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Forecasted Sales (Next {{ days_to_predict }} Days)</h2>
+        <p>
+            The forecast is calculated using a simple moving average of the last 5 days of sales.
+            That average is used as the predicted demand for each future day.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Future Date</th>
+                    <th>Predicted Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in forecast_data %}
+                <tr>
+                    <td>{{ row.date.strftime("%Y-%m-%d") }}</td>
+                    <td>{{ row.forecast_quantity }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>Final Exam Mini Project &mdash; Web Based Pharmaceutical Store Sales Forecasting System</p>
+    </footer>
+</div>
+
+</body>
+</html>
